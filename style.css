@@ -1,0 +1,627 @@
+/* --- 1. CONFIGURATION & VARIABLES --- */
+:root {
+    --primary: #003366;      /* Navy Profesional */
+    --secondary: #007bff;    /* Blue Aksen */
+    --accent: #00d4ff;       /* Cyan IT */
+    --white: #ffffff;
+    --light-bg: #f8fbff;
+    --text-main: #333333;
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--white);
+    /* Pola Dot halus agar background tidak polos */
+    background-image: radial-gradient(#d1e5ff 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- 2. DECORATIVE BACKGROUND GLOWS --- */
+.bg-glow-1, .bg-glow-2 {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: -1;
+    opacity: 0.3;
+    animation: floating 15s infinite alternate;
+}
+
+.bg-glow-1 {
+    background: var(--accent);
+    top: -150px;
+    right: -100px;
+}
+
+.bg-glow-2 {
+    background: var(--secondary);
+    bottom: -150px;
+    left: -100px;
+    animation-delay: -7s;
+}
+
+@keyframes floating {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(100px, 50px); }
+    100% { transform: translate(50px, 150px); }
+}
+
+/* --- 3. NAVIGATION --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+
+.logo { font-weight: 700; color: var(--primary); font-size: 1.5rem; }
+.logo span { color: var(--secondary); }
+
+nav ul { display: flex; list-style: none; }
+nav ul li { margin-left: 25px; }
+nav ul li a {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 500;
+    transition: 0.3s;
+}
+nav ul li a:hover { color: var(--secondary); }
+
+/* --- 4. SECTIONS & LAYOUT --- */
+section { padding: 100px 10%; position: relative; }
+.section-title { font-size: 2.5rem; color: var(--primary); margin-bottom: 40px; text-align: center; }
+
+.container-flex { display: flex; gap: 50px; flex-wrap: wrap; align-items: center; }
+.text-side { flex: 1; min-width: 300px; }
+
+.profile-img {
+    width: 300px;
+    height: 350px;
+    background: var(--secondary);
+    border-radius: 20px;
+    box-shadow: 15px 15px 0 var(--primary);
+}
+
+/* --- 5. SKILLS INTERACTIVE SECTION --- */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.skill-box {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(0,0,0,0.05);
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+.skill-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.skill-item {
+    padding: 10px 16px;
+    background: var(--white);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--primary);
+    transition: 0.3s;
+}
+
+.skill-item:hover, .skill-item.active {
+    background: var(--secondary);
+    color: white;
+    border-color: var(--secondary);
+    transform: translateY(-3px);
+}
+
+.skill-detail {
+    display: none;
+    margin-top: 15px;
+    padding: 20px;
+    background: var(--light-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    animation: fadeIn 0.4s ease;
+}
+
+.skill-detail.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 6. EXPERIENCE (TIMELINE) --- */
+.timeline {
+    border-left: 3px solid var(--secondary);
+    padding-left: 30px;
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+.timeline-item { position: relative; margin-bottom: 40px; }
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -39px;
+    top: 5px;
+    width: 15px;
+    height: 15px;
+    background: var(--secondary);
+    border-radius: 50%;
+    border: 3px solid white;
+}
+.timeline-date { font-weight: bold; color: var(--secondary); }
+
+/* --- 7. ACTIVITIES & CARDS (MODERN GLASSMORPHISM) --- */
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px; /* Jarak sedikit lebih lebar agar lebih lega */
+    margin-top: 40px;
+}
+
+.activity-card {
+    /* Menggunakan background transparan agar glow di belakang terlihat */
+    background: rgba(255, 255, 255, 0.6); 
+    backdrop-filter: blur(12px); /* Efek blur kaca */
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px; /* Sudut lebih lembut */
+    overflow: hidden;
+    /* Border tipis transparan untuk kesan premium */
+    border: 1px solid rgba(255, 255, 255, 0.4); 
+    transition: var(--transition);
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+
+.activity-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    background: rgba(255, 255, 255, 0.9); /* Lebih terang saat hover */
+    box-shadow: 0 20px 40px rgba(0, 51, 102, 0.12);
+    border-color: var(--secondary);
+}
+
+.activity-img {
+    height: 200px;
+    /* Menggunakan gradasi transparan lembut */
+    background: linear-gradient(135deg, rgba(0, 123, 255, 0.05), rgba(0, 212, 255, 0.05));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.activity-info {
+    padding: 25px;
+}
+
+.activity-info h3 {
+    font-size: 1.2rem;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.activity-info p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Link detail di dalam kartu */
+.activity-info small {
+    color: var(--secondary);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.activity-card:hover .activity-info small {
+    transform: translateX(5px);
+    color: var(--accent);
+}
+/* --- 8. CONTACT --- */
+/* --- 8. CONTACT (INTEGRATED GLASSMORPHISM) --- */
+#contact {
+    /* Hapus background solid, biarkan glow dari body terlihat */
+    background: transparent; 
+    color: var(--text-main);
+    text-align: center;
+    padding: 100px 10%;
+    position: relative;
+}
+
+/* Judul khusus untuk area kontak agar tetap kontras */
+#contact .section-title {
+    color: var(--primary);
+    margin-bottom: 50px;
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.contact-item {
+    padding: 40px 20px;
+    /* Background putih tipis agar efek kaca terasa */
+    background: rgba(255, 255, 255, 0.4); 
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 24px;
+    /* Warna teks default mengikuti tema */
+    color: var(--primary); 
+    text-decoration: none;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: var(--secondary);
+}
+
+.contact-item p {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.contact-item:hover {
+    background: var(--white);
+    color: var(--primary);
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0, 51, 102, 0.1);
+    border-color: var(--secondary);
+}
+
+/* Penyesuaian tombol di area kontak */
+#contact .btn-outline {
+    margin-top: 50px;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+#contact .btn-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* --- 9. MODAL (ENHANCED WITH TRANSITIONS) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 26, 51, 0.75); /* Navy transparan lebih gelap */
+    display: none; /* Diatur via JavaScript (.style.display) */
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Class ini akan dipicu oleh JavaScript */
+.modal-overlay.active {
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--white);
+    width: 90%;
+    max-width: 700px;
+    border-radius: 24px; /* Lebih bulat & modern */
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    
+    /* Animasi awal: kecil dan transparan */
+    transform: scale(0.85) translateY(30px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Animasi saat modal muncul */
+.modal-overlay.active .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--primary);
+    transition: var(--transition);
+}
+
+.close-modal:hover {
+    transform: rotate(90deg);
+    color: var(--secondary);
+}
+
+/* --- 10. FOOTER (INTEGRATED GLASSMORPHISM) --- */
+footer {
+    text-align: center;
+    padding: 60px 10%;
+    /* Menghilangkan background solid agar menyatu dengan body */
+    background: rgba(255, 255, 255, 0.2); 
+    /* Efek kaca buram tipis */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    /* Garis pembatas yang sangat halus */
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 10;
+}
+
+footer p {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    opacity: 0.8;
+    letter-spacing: 0.5px;
+}
+
+footer strong {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Tambahkan sedikit margin top pada footer agar ada jarak dari section terakhir */
+footer {
+    margin-top: 50px;
+}
+
+/* --- 11. RESPONSIVE (OPTIMIZED) --- */
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 5%;
+    }
+
+    nav ul { 
+        display: none; /* Sembunyikan menu di mobile */
+    }
+
+    section { 
+        padding: 60px 7%; 
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .container-flex { 
+        flex-direction: column;
+        text-align: center; 
+    }
+
+    .profile-img {
+        width: 260px;
+        height: 300px;
+        margin-bottom: 30px;
+    }
+
+    .modal-content {
+        padding: 30px 20px;
+        width: 95%;
+    }
+}
+
+/* --- BUTTON STYLE --- */
+.btn-outline {
+    padding: 12px 30px;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    border-radius: 50px; /* Membuat tombol lonjong/capsule */
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: var(--transition); /* Menggunakan transisi cubic-bezier yang sudah kita buat */
+    cursor: pointer;
+    background: transparent;
+    text-align: center;
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-3px); /* Efek sedikit terangkat saat hover */
+    box-shadow: 0 10px 20px rgba(0, 51, 102, 0.2); /* Bayangan lembut */
+}
+
+/* Penyesuaian untuk tombol di dalam area gelap (seperti di footer atau modal jika perlu) */
+#contact .btn-outline {
+    border-color: var(--white);
+    color: var(--white);
+}
+
+#contact .btn-outline:hover {
+    background: var(--white);
+    color: var(--primary);
+}
+
+.footer-link {
+    color: var(--primary); /* Menggunakan warna navy utama */
+    text-decoration: none; /* Menghilangkan garis bawah */
+    font-weight: 700;
+    transition: var(--transition);
+    position: relative;
+}
+
+.footer-link:hover {
+    color: var(--secondary); /* Berubah warna saat disentuh */
+}
+
+/* Efek garis bawah halus saat hover */
+.footer-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--secondary);
+    transition: width 0.3s ease;
+}
+
+.footer-link:hover::after {
+    width: 100%;
+}
+
+.skill-list {
+    margin-top: 15px;
+    padding-left: 0; /* Kita hapus padding karena pakai bullet kustom */
+    text-align: left;
+    list-style: none; /* Hilangkan bullet bawaan browser */
+}
+
+.skill-list li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--primary);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+    padding-left: 25px; /* Ruang untuk bullet kustom */
+}
+
+/* Membuat Bullet Kustom (Simbol Segitiga/Arrow) */
+.skill-list li::before {
+    content: '▹'; /* Simbol panah teknis */
+    position: absolute;
+    left: 0;
+    color: var(--secondary);
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.skill-list li:hover {
+    transform: translateX(10px); /* Geser ke kanan saat hover */
+    color: var(--secondary);
+}
+
+.skill-list li:hover::before {
+    content: '▶'; /* Berubah jadi panah solid saat hover */
+}
+
+/* --- SKILLS BOX ENHANCEMENT --- */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.brand-group {
+    margin: 15px 0;
+}
+
+.brand-label {
+    display: inline-block;
+    background: rgba(0, 212, 255, 0.15); /* Biru muda transparan */
+    color: var(--secondary); /* Warna Cyan/Biru Muda */
+    padding: 5px 15px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.skill-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.skill-list li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--primary);
+    position: relative;
+    padding-left: 25px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+/* Bullet Kustom Panah Teknis */
+.skill-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.skill-list li:hover {
+    transform: translateX(10px);
+    color: var(--secondary);
+}
+
+.skill-box {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px);
+    padding: 35px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s ease;
+}
+
+.skill-box:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 51, 102, 0.1);
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsip Kegiatan Lengkap | Adham Zafi</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <nav>
+        <div class="logo">PORTFO<span>LIO.</span></div>
+        <ul>
+            <li><a href="index.html">Kembali ke Beranda</a></li>
+        </ul>
+    </nav>
+
+    <section style="padding-top: 150px; min-height: 100vh;">
+        <h1 data-aos="fade-down" class="section-title">Arsip Kegiatan Lengkap</h1>
+        <p data-aos="fade-up" data-aos-delay="100" style="text-align: center; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Dokumentasi teknis dan partisipasi dalam pengembangan infrastruktur IT sebanyak 12 kegiatan utama.
+        </p>
+
+        <div class="activity-grid">
+            <div class="activity-card" data-aos="fade-up" onclick="openArticle('cyber')">
+                <div class="activity-img">💻 Cyber Security</div>
+                <div class="activity-info">
+                    <h3>Workshop Cyber Security</h3>
+                    <p>Maret 2024 - Klik untuk detail</p>
+                </div>
+            </div>
+
+            <div class="activity-card" data-aos="fade-up" data-aos-delay="50" onclick="openArticle('server')">
+                <div class="activity-img">🖥️ Server Storage</div>
+                <div class="activity-info">
+                    <h3>Konfigurasi Storage SAN</h3>
+                    <p>Februari 2024 - Klik untuk detail</p>
+                </div>
+            </div>
+
+            <div class="activity-card" data-aos="fade-up" data-aos-delay="100" onclick="openArticle('virtualization')">
+                <div class="activity-img">☁️ VMware vSphere</div>
+                <div class="activity-info">
+                    <h3>Migrasi Virtual Machine</h3>
+                    <p>Januari 2024 - Klik untuk detail</p>
+                </div>
+            </div>
+
+            <div class="activity-card" data-aos="fade-up" data-aos-delay="150" onclick="openArticle('backup')">
+                <div class="activity-img">💾 Data Recovery</div>
+                <div class="activity-info">
+                    <h3>Veeam Backup Deployment</h3>
+                    <p>Desember 2023 - Klik untuk detail</p>
+                </div>
+            </div>
+
+            <div class="activity-card" data-aos="fade-up" data-aos-delay="200" onclick="openArticle('network')">
+                <div class="activity-img">🔌 Cisco Networking</div>
+                <div class="activity-info">
+                    <h3>Core Switch Replacement</h3>
+                    <p>November 2023 - Klik untuk detail</p>
+                </div>
+            </div>
+
+            <div class="activity-card" data-aos="fade-up" data-aos-delay="250" onclick="openArticle('linux')">
+                <div class="activity-img">🐧 Linux Admin</div>
+                <div class="activity-info">
+                    <h3>OS Hardening Project</h3>
+                    <p>Oktober 2023 - Klik untuk detail</p>
+                </div>
+            </div>
+
+            <div class="activity-card" data-aos="fade-up" data-aos-delay="300" onclick="openArticle('cloud')">
+                <div class="activity-img">☁️ Azure/AWS</div>
+                <div class="activity-info">
+                    <h3>Hybrid Cloud Setup</h3>
+                    <p>September 2023 - Klik untuk detail</p>
+                </div>
+            </div>
+
+            <div class="activity-card" data-aos="fade-up" data-aos-delay="350" onclick="openArticle('monitoring')">
+                <div class="activity-img">📊 Zabbix Monitoring</div>
+                <div class="activity-info">
+                    <h3>Real-time Alerts System</h3>
+                    <p>Agustus 2023 - Klik untuk detail</p>
+                </div>
+            </div>
+
+            <div class="activity-card" data-aos="fade-up" data-aos-delay="400" onclick="openArticle('automation')">
+                <div class="activity-img">🤖 Ansible Engine</div>
+                <div class="activity-info">
+                    <h3>IT Automation Lab</h3>
+                    <p>Juli 2023 - Klik untuk detail</p>
+                </div>
+            </div>
+
+            <div class="activity-card" data-aos="fade-up" data-aos-delay="450" onclick="openArticle('web-infra')">
+                <div class="activity-img">🌐 Nginx Cluster</div>
+                <div class="activity-info">
+                    <h3>Load Balancer Setup</h3>
+                    <p>Juni 2023 - Klik untuk detail</p>
+                </div>
+            </div>
+
+            <div class="activity-card" data-aos="fade-up" data-aos-delay="500" onclick="openArticle('hardware')">
+                <div class="activity-img">🛠️ Datacenter Ops</div>
+                <div class="activity-info">
+                    <h3>Rack Consolidation</h3>
+                    <p>Mei 2023 - Klik untuk detail</p>
+                </div>
+            </div>
+
+            <div class="activity-card" data-aos="fade-up" data-aos-delay="550" onclick="openArticle('drp')">
+                <div class="activity-img">⚠️ DRP Simulation</div>
+                <div class="activity-info">
+                    <h3>Disaster Recovery Drill</h3>
+                    <p>April 2023 - Klik untuk detail</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="articleModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeArticle()">&times;</span>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Adham Zafi. Portfolio IT Infrastructure Engineer.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const articles = {
+            'cyber': {
+                title: "Workshop Cyber Security 2024",
+                date: "15 Maret 2024",
+                content: `<p>Fokus pada pertahanan infrastruktur server terhadap ancaman modern.</p><ul><li>Hardening SSH</li><li>Analisis Log</li></ul>`
+            },
+            'server': {
+                title: "Konfigurasi Storage SAN",
+                date: "10 Februari 2024",
+                content: `<p>Implementasi sistem penyimpanan FC SAN untuk database berkinerja tinggi.</p>`
+            },
+            'virtualization': {
+                title: "Optimasi VMware vSphere 7.0",
+                date: "25 Januari 2024",
+                content: `<p>Melakukan konsolidasi server fisik ke dalam cluster virtual untuk efisiensi resource.</p>`
+            },
+            'backup': {
+                title: "Data Protection Strategy",
+                date: "12 Desember 2023",
+                content: `<p>Implementasi kebijakan backup 3-2-1 menggunakan Veeam Backup & Replication.</p>`
+            },
+            'network': {
+                title: "Core Network Upgrade",
+                date: "05 November 2023",
+                content: `<p>Mengganti Core Switch lama dengan Cisco Catalyst untuk meningkatkan throughput jaringan.</p>`
+            },
+            'linux': {
+                title: "RHEL Enterprise Hardening",
+                date: "20 Oktober 2023",
+                content: `<p>Penerapan standar CIS Benchmark pada seluruh server Linux produksi.</p>`
+            },
+            'cloud': {
+                title: "Azure Hybrid Integration",
+                date: "15 September 2023",
+                content: `<p>Menghubungkan on-premise datacenter dengan Azure menggunakan Site-to-Site VPN.</p>`
+            },
+            'monitoring': {
+                title: "Enterprise Monitoring System",
+                date: "08 Agustus 2023",
+                content: `<p>Deployment Zabbix untuk memonitor 50+ perangkat jaringan secara proaktif.</p>`
+            },
+            'automation': {
+                title: "Infrastructure as Code (Ansible)",
+                date: "14 Juli 2023",
+                content: `<p>Menggunakan Ansible Playbook untuk otomatisasi patching 20+ server Linux secara bersamaan.</p>`
+            },
+            'web-infra': {
+                title: "High Availability Web Server",
+                date: "02 Juni 2023",
+                content: `<p>Konfigurasi Nginx Load Balancer dengan Keepalived untuk memastikan zero-downtime pada aplikasi web.</p>`
+            },
+            'hardware': {
+                title: "Datacenter Rack Management",
+                date: "22 Mei 2023",
+                content: `<p>Optimalisasi airflow dan pelabelan kabel di ruang server utama.</p>`
+            },
+            'drp': {
+                title: "Annual Disaster Recovery Test",
+                date: "30 April 2023",
+                content: `<p>Simulasi pemulihan data total dari Site utama ke Disaster Recovery Center (DRC).</p>`
+            }
+        };
+
+        function openArticle(key) {
+            const data = articles[key];
+            const modal = document.getElementById('articleModal');
+            const body = document.getElementById('modalBody');
+            if (!data) return;
+
+            body.innerHTML = `
+                <small style="color: var(--secondary); font-weight: bold; text-transform: uppercase;">${data.date}</small>
+                <h2 style="margin-top: 10px; color: var(--primary);">${data.title}</h2>
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                <div style="line-height: 1.8; color: #444;">${data.content}</div>
+            `;
+
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeArticle() {
+            const modal = document.getElementById('articleModal');
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 400);
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('articleModal')) closeArticle();
+        }
+    </script>
+</body>
+</html>
