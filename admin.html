@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Portfolio Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --primary: #1a365d;
+            --secondary: #007bff;
+        }
+
+        body {
+            background: #f0f4f8;
+            padding: 40px 5%;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .admin-container {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .admin-card {
+            background: var(--glass-bg);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.1);
+            outline: none;
+            font-family: inherit;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover { background: #0056b3; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { text-align: left; padding: 15px; background: #e1f5fe; color: var(--primary); border-radius: 8px 8px 0 0; }
+        td { padding: 15px; border-bottom: 1px solid #eee; font-size: 0.85rem; }
+
+        .btn-delete { 
+            background: #ffebee; 
+            color: #d32f2f; 
+            border: none; 
+            padding: 8px 15px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: 600;
+        }
+
+        .badge-cat {
+            background: #d1f3ff;
+            color: #007bff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 992px) { .admin-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <aside class="admin-card">
+            <h2 style="color: var(--primary); margin-bottom: 20px; font-size: 1.5rem;">➕ Tambah Kegiatan</h2>
+            <form id="addActivityForm">
+                <div class="form-group">
+                    <label>Judul Kegiatan</label>
+                    <input type="text" id="judul" placeholder="Contoh: Create LUN for ESXi" required>
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <input type="text" id="kategori" placeholder="Server / Storage / SAN Switch" required>
+                </div>
+                <div class="form-group">
+                    <label>Tanggal</label>
+                    <input type="date" id="tanggal" required>
+                </div>
+                <div class="form-group">
+                    <label>Isi Detail Kegiatan</label>
+                    <textarea id="deskripsi" rows="8" placeholder="Jelaskan langkah-langkah teknisnya di sini..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit" id="submitBtn">Simpan Ke Portofolio</button>
+            </form>
+        </aside>
+
+        <main class="admin-card">
+            <h2 style="color: var(--primary); margin-bottom: 20px; font-size: 1.5rem;">📂 Manajemen Konten</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Judul</th>
+                            <th>Kategori</th>
+                            <th>Tanggal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activityTable">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCG9srWC98ms0f5KIrV2n16L2nXMcf2jvk",
+            authDomain: "portofolio-adham.firebaseapp.com",
+            projectId: "portofolio-adham",
+            storageBucket: "portofolio-adham.firebasestorage.app",
+            messagingSenderId: "217502764413",
+            appId: "1:217502764413:web:937f3f6de0eed2a9559014"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // SIMPAN DATA TEKS
+        document.getElementById('addActivityForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerText = "Menyimpan...";
+
+            try {
+                await addDoc(collection(db, "kegiatan"), {
+                    judul: document.getElementById('judul').value,
+                    kategori: document.getElementById('kategori').value,
+                    tanggal: document.getElementById('tanggal').value,
+                    deskripsi: document.getElementById('deskripsi').value,
+                    timestamp: new Date()
+                });
+                alert("Data berhasil tayang di website!");
+                document.getElementById('addActivityForm').reset();
+            } catch (err) {
+                alert("Gagal: " + err.message);
+            }
+            btn.disabled = false;
+            btn.innerText = "Simpan Ke Portofolio";
+        });
+
+        // TAMPILKAN DAFTAR
+        const q = query(collection(db, "kegiatan"), orderBy("timestamp", "desc"));
+        onSnapshot(q, (snapshot) => {
+            const tbody = document.getElementById('activityTable');
+            tbody.innerHTML = '';
+            snapshot.forEach(d => {
+                const item = d.data();
+                tbody.innerHTML += `
+                    <tr>
+                        <td><b>${item.judul}</b></td>
+                        <td><span class="badge-cat">${item.kategori}</span></td>
+                        <td>${item.tanggal}</td>
+                        <td><button class="btn-delete" onclick="hapusData('${d.id}')">Hapus</button></td>
+                    </tr>
+                `;
+            });
+        });
+
+        window.hapusData = async (id) => {
+            if(confirm("Hapus kegiatan ini dari database?")) {
+                await deleteDoc(doc(db, "kegiatan", id));
+            }
+        }
+    </script>
+</body>
+</html>

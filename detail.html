@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Kegiatan | Adham Zafi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body { 
+            background: #f0f4f8; 
+            font-family: 'Poppins', sans-serif; 
+            padding: 40px 10%;
+            overflow-x: hidden;
+        }
+        
+        /* Animasi Tombol Kembali */
+        .back-link { 
+            display: inline-flex; 
+            align-items: center;
+            margin-bottom: 30px; 
+            color: #007bff; 
+            text-decoration: none; 
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .back-link:hover { transform: translateX(-5px); }
+
+        /* Kontainer Artikel dengan Efek Animasi & Glassmorphism */
+        .article-container { 
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 50px; 
+            border-radius: 30px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .article-header { 
+            border-bottom: 2px solid #f1f5f9; 
+            margin-bottom: 30px; 
+            padding-bottom: 20px; 
+        }
+
+        .cat-badge { 
+            background: #e1f5fe; 
+            color: #0288d1; 
+            padding: 6px 18px; 
+            border-radius: 10px; 
+            font-weight: 800; 
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 { 
+            font-size: 2.8rem; 
+            color: #1a365d; 
+            margin: 20px 0;
+            line-height: 1.2;
+        }
+
+        .content { 
+            line-height: 1.8; 
+            color: #4a5568; 
+            font-size: 1.1rem; 
+            white-space: pre-wrap; 
+        }
+
+        /* Skeleton Loading Animasi */
+        #loading-text {
+            text-align: center;
+            padding: 100px 0;
+            color: #1a365d;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow-1"></div> <a href="index.html" class="back-link" data-aos="fade-right">
+        <span style="margin-right: 10px;">←</span> Kembali ke Portfolio
+    </a>
+
+    <article class="article-container" id="main-content" data-aos="zoom-in-up" data-aos-duration="800">
+        <div id="loading-text">Membuka catatan teknis...</div>
+    </article>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true });
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCG9srWC98ms0f5KIrV2n16L2nXMcf2jvk",
+            authDomain: "portofolio-adham.firebaseapp.com",
+            projectId: "portofolio-adham",
+            storageBucket: "portofolio-adham.firebasestorage.app",
+            messagingSenderId: "217502764413",
+            appId: "1:217502764413:web:937f3f6de0eed2a9559014"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const activityId = urlParams.get('id');
+
+        if (activityId) {
+            try {
+                const docRef = doc(db, "kegiatan", activityId);
+                const docSnap = await getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    // Render konten dengan animasi masuk
+                    document.getElementById('main-content').innerHTML = `
+                        <div class="article-header" data-aos="fade-down" data-aos-delay="200">
+                            <span class="cat-badge">${data.kategori}</span>
+                            <h1>${data.judul}</h1>
+                            <div style="display: flex; gap: 20px; color: #94a3b8; font-size: 0.9rem;">
+                                <span>📅 ${data.tanggal}</span>
+                                <span>🛠️ Infrastructure Project</span>
+                            </div>
+                        </div>
+                        <div class="content" data-aos="fade-up" data-aos-delay="400">
+                            ${data.deskripsi}
+                        </div>
+                    `;
+                    document.title = `${data.judul} | Infrastructure Case`;
+                } else {
+                    document.getElementById('main-content').innerHTML = "<h1>Data tidak ditemukan</h1>";
+                }
+            } catch (error) {
+                console.error("Error:", error);
+            }
+        }
+    </script>
+</body>
+</html>
